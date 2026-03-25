@@ -1,0 +1,32 @@
+{
+  "Comment": "Analyze and scale resources based on tenant usage metrics",
+  "StartAt": "FetchUsageMetrics",
+  "States": {
+    "FetchUsageMetrics": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:123456789012:function:get-usage-stats",
+      "Next": "CheckThresholds"
+    },
+    "CheckThresholds": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.utilization",
+          "NumericGreaterThan": 80,
+          "Next": "ScaleUp"
+        }
+      ],
+      "Default": "WaitAndCheckLater"
+    },
+    "ScaleUp": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:123456789012:function:scale-out",
+      "End": true
+    },
+    "WaitAndCheckLater": {
+      "Type": "Wait",
+      "Seconds": 300,
+      "Next": "FetchUsageMetrics"
+    }
+  }
+}

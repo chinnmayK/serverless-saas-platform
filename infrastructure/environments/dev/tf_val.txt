@@ -1,0 +1,63 @@
+
+Error: Reference to undeclared module
+
+  on outputs.tf line 69, in output "background_jobs_aws_lambda_function_this":
+  69: output "background_jobs_aws_lambda_function_this" { value = module.background_jobs.aws_lambda_function_this }
+
+No module call named "background_jobs" is declared in the root module.
+
+Error: Reference to undeclared module
+
+  on outputs.tf line 118, in output "background_jobs_infra_aws_cloudwatch_event_rule_nightly_job":
+ 118: output "background_jobs_infra_aws_cloudwatch_event_rule_nightly_job" { value = module.background_jobs_infra.aws_cloudwatch_event_rule_nightly_job }
+
+No module call named "background_jobs_infra" is declared in the root module.
+
+Error: Reference to undeclared module
+
+  on outputs.tf line 119, in output "background_jobs_infra_aws_cloudwatch_event_target_job_lambda":
+ 119: output "background_jobs_infra_aws_cloudwatch_event_target_job_lambda" { value = module.background_jobs_infra.aws_cloudwatch_event_target_job_lambda }
+
+No module call named "background_jobs_infra" is declared in the root module.
+
+Error: Reference to undeclared module
+
+  on outputs.tf line 122, in output "billing_schedule_aws_cloudwatch_event_rule_monthly_billing":
+ 122: output "billing_schedule_aws_cloudwatch_event_rule_monthly_billing" { value = module.billing_schedule.aws_cloudwatch_event_rule_monthly_billing }
+
+No module call named "billing_schedule" is declared in the root module.
+
+Error: Reference to undeclared module
+
+  on outputs.tf line 123, in output "billing_schedule_aws_cloudwatch_event_target_billing_lambda":
+ 123: output "billing_schedule_aws_cloudwatch_event_target_billing_lambda" { value = module.billing_schedule.aws_cloudwatch_event_target_billing_lambda }
+
+No module call named "billing_schedule" is declared in the root module.
+
+Error: Reference to undeclared module
+
+  on outputs.tf line 124, in output "billing_schedule_aws_lambda_permission_allow_eventbridge":
+ 124: output "billing_schedule_aws_lambda_permission_allow_eventbridge" { value = module.billing_schedule.aws_lambda_permission_allow_eventbridge }
+
+No module call named "billing_schedule" is declared in the root module.
+
+Error: Reference to undeclared module
+
+  on outputs.tf line 217, in output "rate_limiting_aws_api_gateway_usage_plan_free":
+ 217: output "rate_limiting_aws_api_gateway_usage_plan_free" { value = module.rate_limiting.aws_api_gateway_usage_plan_free }
+
+No module call named "rate_limiting" is declared in the root module.
+
+Error: Reference to undeclared module
+
+  on outputs.tf line 218, in output "rate_limiting_aws_api_gateway_usage_plan_pro":
+ 218: output "rate_limiting_aws_api_gateway_usage_plan_pro" { value = module.rate_limiting.aws_api_gateway_usage_plan_pro }
+
+No module call named "rate_limiting" is declared in the root module.
+
+Error: Reference to undeclared module
+
+  on outputs.tf line 219, in output "rate_limiting_aws_api_gateway_usage_plan_enterprise":
+ 219: output "rate_limiting_aws_api_gateway_usage_plan_enterprise" { value = module.rate_limiting.aws_api_gateway_usage_plan_enterprise }
+
+No module call named "rate_limiting" is declared in the root module.

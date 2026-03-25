@@ -1,0 +1,22 @@
+{
+  "alarms": [
+    {
+      "AlarmName": "High-Error-Rate-API",
+      "MetricName": "5XXError",
+      "Namespace": "AWS/ApiGateway",
+      "Statistic": "Sum",
+      "Threshold": 10,
+      "EvaluationPeriods": 2,
+      "AlarmActions": ["arn:aws:sns:us-east-1:123456789:OnCall-Alerts"]
+    },
+    {
+      "AlarmName": "DynamoDB-Throttling",
+      "MetricName": "ReadThrottleEvents",
+      "Namespace": "AWS/DynamoDB",
+      "Statistic": "Sum",
+      "Threshold": 1,
+      "Period": 60,
+      "EvaluationPeriods": 1
+    }
+  ]
+}

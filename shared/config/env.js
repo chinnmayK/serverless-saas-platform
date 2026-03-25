@@ -1,0 +1,17 @@
+module.exports = {
+    REGION: process.env.AWS_REGION || "us-east-1",
+    TENANTS_TABLE: process.env.TENANTS_TABLE || "flowdesk-tenants",
+    USERS_TABLE: process.env.USERS_TABLE || "flowdesk-users",
+    TASKS_TABLE: process.env.TASKS_TABLE || "flowdesk-tasks",
+    FILES_TABLE: process.env.FILES_TABLE || "flowdesk-files",
+    USAGE_TABLE: process.env.USAGE_TABLE || "flowdesk-usage",
+    FEATURES_TABLE: process.env.FEATURES_TABLE || "flowdesk-features",
+    WEBHOOKS_TABLE: process.env.WEBHOOKS_TABLE || "flowdesk-webhooks",
+    PLUGINS_TABLE: process.env.PLUGINS_TABLE || "flowdesk-plugins",
+    SUBSCRIPTIONS_TABLE: process.env.SUBSCRIPTIONS_TABLE || "flowdesk-subscriptions",
+    FILES_BUCKET: process.env.FILES_BUCKET || "",
+    EVENT_BUS_NAME: process.env.EVENT_BUS_NAME || "flowdesk-events",
+    ANALYTICS_STREAM: process.env.ANALYTICS_STREAM || "flowdesk-analytics",
+    ONBOARDING_SFN_ARN: process.env.ONBOARDING_SFN_ARN || "",
+    BACKGROUND_JOB_SFN_ARN: process.env.BACKGROUND_JOB_SFN_ARN || "",
+}

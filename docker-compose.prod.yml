@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  # Control Plane Services
+  tenant-service:
+    image: flowdesk-tenant-service:prod
+    restart: always
+    environment:
+      - NODE_ENV=production
+      - AWS_REGION=us-east-1
+    ports:
+      - "3001:3000"
+
+  billing-service:
+    image: flowdesk-billing-service:prod
+    restart: always
+    environment:
+      - NODE_ENV=production
+    ports:
+      - "3002:3000"
+
+  # Data Plane Services
+  task-service:
+    image: flowdesk-task-service:prod
+    restart: always
+    environment:
+      - NODE_ENV=production
+    ports:
+      - "3010:3000"
+
+  file-service:
+    image: flowdesk-file-service:prod
+    restart: always
+    environment:
+      - NODE_ENV=production
+    ports:
+      - "3011:3000"
+
+  # Proxy / Gateway
+  nginx:
+    image: nginx:stable-alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./docker/nginx/prod.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - tenant-service
+      - task-service
+
+networks:
+  default:
+    name: flowdesk-prod-network

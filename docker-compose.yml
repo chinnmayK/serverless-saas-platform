@@ -1,0 +1,364 @@
+version: '3.9'
+
+services:
+  # ============================================================================
+  # LocalStack - Local AWS emulation (replaces real AWS for local development)
+  # ============================================================================
+  localstack:
+    image: localstack/localstack:latest
+    container_name: flowdesk-localstack
+    ports:
+      - "4566:4566"        # LocalStack Gateway (all AWS service endpoints)
+      - "4571:4571"        # ES (Elasticsearch)
+    environment:
+      - DEBUG=1
+      - SERVICES=s3,dynamodb,lambda,apigateway,cognito-idp,events,logs,stepfunctions,kms,sts
+      - DOCKER_HOST=unix:///var/run/docker.sock
+      - AWS_DEFAULT_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - USE_SSL=false
+    volumes:
+      - "${TMPDIR}/.localstack:/tmp/localstack"
+      - "/var/run/docker.sock:/var/run/docker.sock"
+      - "./scripts/localstack-init.sh:/docker-entrypoint-initaws.d/init-aws.sh"
+    healthcheck:
+      test: ["CMD", "awslocal", "s3", "ls"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - flowdesk-network
+
+  # ============================================================================
+  # DynamoDB Local - Local DynamoDB emulation (alternative to LocalStack)
+  # Uncomment this if you prefer to run DynamoDB separately
+  # ============================================================================
+  # dynamodb-local:
+  #   image: amazon/dynamodb-local:latest
+  #   container_name: flowdesk-dynamodb
+  #   ports:
+  #     - "8000:8000"
+  #   environment:
+  #     - AWS_ACCESS_KEY_ID=test
+  #     - AWS_SECRET_ACCESS_KEY=test
+  #     - AWS_DEFAULT_REGION=us-east-1
+  #   command: "-jar DynamoDBLocal.jar -sharedDb"
+  #   networks:
+  #     - flowdesk-network
+  #   healthcheck:
+  #     test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+  #     interval: 5s
+  #     timeout: 3s
+  #     retries: 10
+
+  # ============================================================================
+  # PostgreSQL - Optional: for RDS-like testing (uncomment if using RDS)
+  # ============================================================================
+  # postgres:
+  #   image: postgres:15-alpine
+  #   container_name: flowdesk-postgres
+  #   ports:
+  #     - "5432:5432"
+  #   environment:
+  #     - POSTGRES_DB=flowdesk_dev
+  #     - POSTGRES_USER=flowdesk
+  #     - POSTGRES_PASSWORD=flowdesk123
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   networks:
+  #     - flowdesk-network
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U flowdesk"]
+  #     interval: 5s
+  #     timeout: 3s
+  #     retries: 10
+
+  # ============================================================================
+  # Redis - Caching and rate limiting (optional, for distributed caching)
+  # ============================================================================
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: flowdesk-redis
+  #   ports:
+  #     - "6379:6379"
+  #   environment:
+  #     - REDIS_PASSWORD=flowdesk123
+  #   command: redis-server --requirepass flowdesk123
+  #   volumes:
+  #     - redis_data:/data
+  #   networks:
+  #     - flowdesk-network
+  #   healthcheck:
+  #     test: ["CMD", "redis-cli", "ping"]
+  #     interval: 5s
+  #     timeout: 3s
+  #     retries: 10
+
+  # ============================================================================
+  # Control Plane Services
+  # ============================================================================
+
+  # Tenant Service - manages tenant onboarding, provisioning
+  tenant-service:
+    build:
+      context: .
+      dockerfile: docker/tenant-service.dev.Dockerfile
+    container_name: flowdesk-tenant-service
+    ports:
+      - "3001:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - AWS_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - AWS_ENDPOINT_URL=http://localstack:4566
+      - TENANTS_TABLE=flowdesk-tenants
+      - COGNITO_USER_POOL_ID=us-east-1_test12345
+      - COGNITO_CLIENT_ID=test-client-id
+      - LOG_LEVEL=debug
+    volumes:
+      - ./control-plane/tenant-service:/app/control-plane/tenant-service
+      - ./shared:/app/shared
+      - /app/control-plane/tenant-service/node_modules
+    depends_on:
+      localstack:
+        condition: service_healthy
+    networks:
+      - flowdesk-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Billing Service - manages billing, invoices, subscriptions
+  billing-service:
+    build:
+      context: .
+      dockerfile: docker/billing-service.dev.Dockerfile
+    container_name: flowdesk-billing-service
+    ports:
+      - "3002:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - AWS_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - AWS_ENDPOINT_URL=http://localstack:4566
+      - SUBSCRIPTIONS_TABLE=flowdesk-subscriptions
+      - USAGE_TABLE=flowdesk-usage
+      - LOG_LEVEL=debug
+    volumes:
+      - ./control-plane/billing-service:/app/control-plane/billing-service
+      - ./shared:/app/shared
+      - /app/control-plane/billing-service/node_modules
+    depends_on:
+      localstack:
+        condition: service_healthy
+    networks:
+      - flowdesk-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Feature Service - manages feature flags
+  feature-service:
+    build:
+      context: .
+      dockerfile: docker/feature-service.dev.Dockerfile
+    container_name: flowdesk-feature-service
+    ports:
+      - "3003:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - AWS_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - AWS_ENDPOINT_URL=http://localstack:4566
+      - FEATURES_TABLE=flowdesk-features
+      - LOG_LEVEL=debug
+    volumes:
+      - ./control-plane/feature-service:/app/control-plane/feature-service
+      - ./shared:/app/shared
+      - /app/control-plane/feature-service/node_modules
+    depends_on:
+      localstack:
+        condition: service_healthy
+    networks:
+      - flowdesk-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============================================================================
+  # Data Plane Services
+  # ============================================================================
+
+  # Task Service - manages tasks/todos
+  task-service:
+    build:
+      context: .
+      dockerfile: docker/task-service.dev.Dockerfile
+    container_name: flowdesk-task-service
+    ports:
+      - "3010:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - AWS_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - AWS_ENDPOINT_URL=http://localstack:4566
+      - TASKS_TABLE=flowdesk-tasks
+      - LOG_LEVEL=debug
+    volumes:
+      - ./data-plane/task-service:/app/data-plane/task-service
+      - ./shared:/app/shared
+      - /app/data-plane/task-service/node_modules
+    depends_on:
+      localstack:
+        condition: service_healthy
+    networks:
+      - flowdesk-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # File Service - manages file uploads/downloads
+  file-service:
+    build:
+      context: .
+      dockerfile: docker/file-service.dev.Dockerfile
+    container_name: flowdesk-file-service
+    ports:
+      - "3011:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - AWS_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - AWS_ENDPOINT_URL=http://localstack:4566
+      - FILES_BUCKET=flowdesk-files-dev
+      - FILES_TABLE=flowdesk-files
+      - LOG_LEVEL=debug
+    volumes:
+      - ./data-plane/file-service:/app/data-plane/file-service
+      - ./shared:/app/shared
+      - /app/data-plane/file-service/node_modules
+    depends_on:
+      localstack:
+        condition: service_healthy
+    networks:
+      - flowdesk-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # User Service - manages users, invitations
+  user-service:
+    build:
+      context: .
+      dockerfile: docker/user-service.dev.Dockerfile
+    container_name: flowdesk-user-service
+    ports:
+      - "3012:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - AWS_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - AWS_ENDPOINT_URL=http://localstack:4566
+      - USERS_TABLE=flowdesk-users
+      - LOG_LEVEL=debug
+    volumes:
+      - ./data-plane/user-service:/app/data-plane/user-service
+      - ./shared:/app/shared
+      - /app/data-plane/user-service/node_modules
+    depends_on:
+      localstack:
+        condition: service_healthy
+    networks:
+      - flowdesk-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Analytics Service - tracks usage metrics
+  analytics-service:
+    build:
+      context: .
+      dockerfile: docker/analytics-service.dev.Dockerfile
+    container_name: flowdesk-analytics-service
+    ports:
+      - "3013:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - AWS_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - AWS_ENDPOINT_URL=http://localstack:4566
+      - USAGE_TABLE=flowdesk-usage
+      - FEATURES_TABLE=flowdesk-features
+      - LOG_LEVEL=debug
+    volumes:
+      - ./data-plane/analytics-service:/app/data-plane/analytics-service
+      - ./shared:/app/shared
+      - /app/data-plane/analytics-service/node_modules
+    depends_on:
+      localstack:
+        condition: service_healthy
+    networks:
+      - flowdesk-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============================================================================
+  # API Gateway Mock (optional - for local API routing)
+  # ============================================================================
+  api-gateway-mock:
+    image: mockserver/mockserver:latest
+    container_name: flowdesk-api-mock
+    ports:
+      - "8080:1080"
+    environment:
+      - MOCKSERVER_INITIALIZATION_JSON_PATH=/config/api-routes.json
+    volumes:
+      - ./scripts/api-routes.json:/config/api-routes.json
+    depends_on:
+      - task-service
+      - file-service
+      - user-service
+      - analytics-service
+    networks:
+      - flowdesk-network
+    # Uncomment to see detailed logs
+    # command: -logLevel DEBUG
+
+networks:
+  flowdesk-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+  localstack_data:

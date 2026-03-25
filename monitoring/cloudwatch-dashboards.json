@@ -1,0 +1,45 @@
+{
+  "dashboards": [
+    {
+      "name": "FlowDesk-Operational",
+      "widgets": [
+        {
+          "type": "metric",
+          "properties": {
+            "metrics": [
+              ["AWS/Lambda", "Duration", "FunctionName", "tenant-service", { "stat": "p99" }],
+              ["AWS/Lambda", "Errors", "FunctionName", "tenant-service"]
+            ],
+            "title": "Tenant Service Health",
+            "period": 300
+          }
+        },
+        {
+          "type": "metric",
+          "properties": {
+            "metrics": [
+              ["AWS/DynamoDB", "ConsumedReadCapacityUnits", "TableName", "flowdesk-tasks"],
+              ["AWS/DynamoDB", "ConsumedWriteCapacityUnits", "TableName", "flowdesk-tasks"]
+            ],
+            "title": "Task Storage Throughput"
+          }
+        }
+      ]
+    },
+    {
+      "name": "FlowDesk-Business",
+      "widgets": [
+        {
+          "type": "metric",
+          "properties": {
+            "metrics": [
+              ["FlowDesk/Analytics", "ActiveTenants"],
+              ["FlowDesk/Analytics", "TotalApiRequests"]
+            ],
+            "title": "Platform Adoption"
+          }
+        }
+      ]
+    }
+  ]
+}

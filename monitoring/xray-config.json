@@ -1,0 +1,14 @@
+{
+  "SamplingRule": {
+    "RuleName": "FlowDesk-Default",
+    "Priority": 1000,
+    "FixedRate": 0.05,
+    "ReservoirSize": 1,
+    "ServiceName": "*",
+    "ServiceType": "*",
+    "Host": "*",
+    "HTTPMethod": "*",
+    "URLPath": "*",
+    "Version": 1
+  }
+}

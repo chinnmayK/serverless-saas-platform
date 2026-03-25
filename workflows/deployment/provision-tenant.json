@@ -1,0 +1,26 @@
+{
+  "Comment": "Onboard a new tenant to FlowDesk",
+  "StartAt": "CreateTenantDatabase",
+  "States": {
+    "CreateTenantDatabase": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:123456789012:function:provision-db",
+      "Next": "ProvisionCognitoGroup"
+    },
+    "ProvisionCognitoGroup": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:123456789012:function:provision-cognito",
+      "Next": "SetupS3Folders"
+    },
+    "SetupS3Folders": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:123456789012:function:provision-s3",
+      "Next": "UpdateTenantStatus"
+    },
+    "UpdateTenantStatus": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:123456789012:function:update-tenant-status",
+      "End": true
+    }
+  }
+}

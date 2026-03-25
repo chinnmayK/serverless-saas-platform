@@ -1,0 +1,41 @@
+name: Infrastructure Cost Analysis
+
+on:
+  pull_request:
+    paths:
+      - 'infrastructure/**'
+
+jobs:
+  infracost:
+    runs-on: ubuntu-latest
+    name: Showcase Infracost on PR
+    steps:
+      - name: Checkout base
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+
+      - name: Infracost Setup
+        uses: infracost/actions/setup@v3
+        with:
+          api-key: ${{ secrets.INFRACOST_API_KEY }}
+
+      - name: Generate Infracost JSON (base)
+        run: infracost breakdown --path infrastructure/environments/dev --format json --out-file /tmp/infracost-base.json
+
+      - name: Checkout PR
+        uses: actions/checkout@v4
+
+      - name: Generate Infracost JSON (PR)
+        run: infracost breakdown --path infrastructure/environments/dev --format json --out-file /tmp/infracost-pr.json
+
+      - name: Post Infracost comment
+        run: |
+            infracost diff --path infrastructure/environments/dev \
+                          --format json \
+                          --compare-to /tmp/infracost-base.json \
+                          --out-file /tmp/infracost-diff.json
+            infracost comment github --path /tmp/infracost-diff.json \
+                                     --github-token ${{ github.token }} \
+                                     --pull-request ${{ github.event.pull_request.number }} \
+                                     --behavior update

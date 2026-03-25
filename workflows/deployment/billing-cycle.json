@@ -1,0 +1,40 @@
+{
+  "Comment": "FlowDesk monthly billing workflow",
+  "StartAt": "ListTenants",
+  "States": {
+    "ListTenants": {
+      "Type": "Task",
+      "Resource": "${list_tenants_lambda_arn}",
+      "Next": "ProcessTenants"
+    },
+    "ProcessTenants": {
+      "Type": "Map",
+      "ItemsPath": "$.tenants",
+      "MaxConcurrency": 10,
+      "Iterator": {
+        "StartAt": "CalculateBilling",
+        "States": {
+          "CalculateBilling": {
+            "Type": "Task",
+            "Resource": "${calculate_billing_lambda_arn}",
+            "Next": "GenerateInvoice"
+          },
+          "GenerateInvoice": {
+            "Type": "Task",
+            "Resource": "${generate_invoice_lambda_arn}",
+            "Next": "ProcessPayment"
+          },
+          "ProcessPayment": {
+            "Type": "Task",
+            "Resource": "${process_payment_lambda_arn}",
+            "End": true
+          }
+        }
+      },
+      "Next": "Complete"
+    },
+    "Complete": {
+      "Type": "Succeed"
+    }
+  }
+}

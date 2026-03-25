@@ -1,0 +1,230 @@
+# Docker Compose Override - Local Development
+# This file is automatically merged with docker-compose.yml
+# Uncomment services/settings you want to use for specific testing scenarios
+
+version: '3.9'
+
+services:
+
+  # ============================================================================
+  # SCENARIO 1: Run with PostgreSQL instead of DynamoDB
+  # Uncomment the postgres service below and comment out localstack
+  # ============================================================================
+  
+  # postgres:
+  #   image: postgres:15-alpine
+  #   container_name: flowdesk-postgres
+  #   ports:
+  #     - "5432:5432"
+  #   environment:
+  #     - POSTGRES_DB=flowdesk_dev
+  #     - POSTGRES_USER=flowdesk
+  #     - POSTGRES_PASSWORD=flowdesk123
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   networks:
+  #     - flowdesk-network
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U flowdesk"]
+  #     interval: 5s
+  #     timeout: 3s
+  #     retries: 10
+
+  # ============================================================================
+  # SCENARIO 2: Run with Redis for distributed caching and rate limiting
+  # Uncomment the redis service below
+  # ============================================================================
+  
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: flowdesk-redis
+  #   ports:
+  #     - "6379:6379"
+  #   environment:
+  #     - REDIS_PASSWORD=flowdesk123
+  #   command: redis-server --requirepass flowdesk123
+  #   volumes:
+  #     - redis_data:/data
+  #   networks:
+  #     - flowdesk-network
+  #   healthcheck:
+  #     test: ["CMD", "redis-cli", "ping"]
+  #     interval: 5s
+  #     timeout: 3s
+  #     retries: 10
+
+  # ============================================================================
+  # SCENARIO 3: Run with Elasticsearch for advanced logging/analytics
+  # Uncomment the elasticsearch service below
+  # ============================================================================
+  
+  # elasticsearch:
+  #   image: docker.elastic.co/elasticsearch/elasticsearch:8.5.0
+  #   container_name: flowdesk-elasticsearch
+  #   ports:
+  #     - "9200:9200"
+  #   environment:
+  #     - discovery.type=single-node
+  #     - xpack.security.enabled=false
+  #     - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+  #   volumes:
+  #     - elasticsearch_data:/usr/share/elasticsearch/data
+  #   networks:
+  #     - flowdesk-network
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "curl -f http://localhost:9200/ || exit 1"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+
+  # kibana:
+  #   image: docker.elastic.co/kibana/kibana:8.5.0
+  #   container_name: flowdesk-kibana
+  #   ports:
+  #     - "5601:5601"
+  #   environment:
+  #     - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+  #   depends_on:
+  #     - elasticsearch
+  #   networks:
+  #     - flowdesk-network
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "curl -f http://localhost:5601/api/status || exit 1"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+
+  # ============================================================================
+  # SCENARIO 4: Run with Prometheus + Grafana for metrics monitoring
+  # Uncomment the services below
+  # ============================================================================
+  
+  # prometheus:
+  #   image: prom/prometheus:latest
+  #   container_name: flowdesk-prometheus
+  #   ports:
+  #     - "9090:9090"
+  #   volumes:
+  #     - ./scripts/prometheus.yml:/etc/prometheus/prometheus.yml
+  #     - prometheus_data:/prometheus
+  #   command:
+  #     - '--config.file=/etc/prometheus/prometheus.yml'
+  #     - '--storage.tsdb.path=/prometheus'
+  #   networks:
+  #     - flowdesk-network
+
+  # grafana:
+  #   image: grafana/grafana:latest
+  #   container_name: flowdesk-grafana
+  #   ports:
+  #     - "3050:3000"
+  #   environment:
+  #     - GF_SECURITY_ADMIN_PASSWORD=flowdesk123
+  #     - GF_SECURITY_ADMIN_USER=admin
+  #   volumes:
+  #     - grafana_data:/var/lib/grafana
+  #     - ./scripts/grafana-datasources.yml:/etc/grafana/provisioning/datasources/datasources.yml
+  #   depends_on:
+  #     - prometheus
+  #   networks:
+  #     - flowdesk-network
+
+  # ============================================================================
+  # SCENARIO 5: Run services with extra verbose logging
+  # Set LOG_LEVEL to trace or verbose in service environment variables below
+  # ============================================================================
+
+  localstack:
+    environment:
+      - DEBUG=0  # Set to 1 for LocalStack debug logs
+
+  task-service:
+    # Uncomment to enable verbose logging for task-service
+    # environment:
+    #   - LOG_LEVEL=trace
+
+  file-service:
+    # Uncomment to enable verbose logging for file-service
+    # environment:
+    #   - LOG_LEVEL=trace
+
+  user-service:
+    # Uncomment to enable verbose logging for user-service
+    # environment:
+    #   - LOG_LEVEL=trace
+
+  analytics-service:
+    # Uncomment to enable verbose logging for analytics-service
+    # environment:
+    #   - LOG_LEVEL=trace
+
+  # ============================================================================
+  # SCENARIO 6: Run with Jaeger for distributed tracing
+  # Uncomment the jaeger service below
+  # ============================================================================
+  
+  # jaeger:
+  #   image: jaegertracing/all-in-one:latest
+  #   container_name: flowdesk-jaeger
+  #   ports:
+  #     - "5775:5775/udp"
+  #     - "6831:6831/udp"
+  #     - "6832:6832/udp"
+  #     - "5778:5778"
+  #     - "16686:16686"  # Jaeger UI
+  #     - "14250:14250"
+  #     - "14268:14268"
+  #     - "14269:14269"
+  #     - "9411:9411"
+  #   environment:
+  #     - COLLECTOR_ZIPKIN_HOST_PORT=:9411
+  #   networks:
+  #     - flowdesk-network
+
+  # ============================================================================
+  # SCENARIO 7: Services with memory/CPU limits (for load testing)
+  # Uncomment and adjust resources in service definitions below
+  # ============================================================================
+
+  # task-service:
+  #   deploy:
+  #     resources:
+  #       limits:
+  #         cpus: '0.5'
+  #         memory: 256M
+  #       reservations:
+  #         cpus: '0.25'
+  #         memory: 128M
+
+  # ============================================================================
+  # SCENARIO 8: Frontend with hot reload
+  # If you have a React/Next.js frontend, configure hot reload here
+  # ============================================================================
+
+  # frontend:
+  #   environment:
+  #     - CHOKIDAR_USEPOLLING=true  # For file watching in Docker
+  #     - REACT_APP_DEV_MODE=true
+  #   volumes:
+  #     - ./frontend/src:/app/src
+  #     - ./frontend/public:/app/public
+  #     - ./frontend/package.json:/app/package.json
+  #     - /app/node_modules
+
+  # ============================================================================
+  # SCENARIO 9: Run without LocalStack (use real AWS)
+  # Comment out localstack and remove AWS_ENDPOINT_URL from services
+  # Set AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY to real credentials
+  # ============================================================================
+
+  # For production-like local testing, remove:
+  # - AWS_ENDPOINT_URL=http://localstack:4566
+  # And use real AWS credentials instead of test/test
+
+volumes:
+  postgres_data:
+  redis_data:
+  elasticsearch_data:
+  prometheus_data:
+  grafana_data:
+  localstack_data:

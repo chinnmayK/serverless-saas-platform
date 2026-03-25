@@ -1,0 +1,23 @@
+version: 0.0
+Resources:
+  - TargetService:
+      Type: AWS::ECS::Service
+      Properties:
+        TaskDefinition: <TASK_DEFINITION>
+        LoadBalancerInfo:
+          ContainerName: "SERVICE_NAME_PLACEHOLDER"
+          ContainerPort: 3000
+        PlatformVersion: "LATEST"
+        CapacityProviderStrategy:
+          - Base: 1
+            Weight: 100
+            CapacityProvider: "FARGATE"
+
+Hooks:
+  # Runs after green tasks start but BEFORE traffic shifts to green
+  # Use this to run smoke tests against the green target group directly
+  - BeforeAllowTraffic: "arn:aws:lambda:us-east-1:202533520289:function:flowdesk-pre-traffic-hook-dev"
+
+  # Runs AFTER 100% traffic has shifted to green
+  # Use this for post-deployment verification
+  - AfterAllowTraffic: "arn:aws:lambda:us-east-1:202533520289:function:flowdesk-post-traffic-hook-dev"

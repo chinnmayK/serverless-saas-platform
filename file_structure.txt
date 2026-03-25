@@ -1,0 +1,1182 @@
+.
+|   .dockerignore
+|   .editorconfig
+|   .env
+|   .env.example
+|   .env.local
+|   .eslintrc.js
+|   .git
+|-- |   config
+|-- |   description
+|-- |   HEAD
+|-- |   hooks
+|-- |-- |   applypatch-msg.sample
+|-- |-- |   commit-msg.sample
+|-- |-- |   fsmonitor-watchman.sample
+|-- |-- |   post-update.sample
+|-- |-- |   pre-applypatch.sample
+|-- |-- |   pre-commit.sample
+|-- |-- |   pre-merge-commit.sample
+|-- |-- |   pre-push.sample
+|-- |-- |   pre-rebase.sample
+|-- |-- |   pre-receive.sample
+|-- |-- |   prepare-commit-msg.sample
+|-- |-- |   push-to-checkout.sample
+|-- |-- |   sendemail-validate.sample
+|-- |-- |   update.sample
+|-- |   info
+|-- |-- |   exclude
+|-- |   logs
+|-- |-- |   refs
+|-- |-- |-- |   cascades
+|-- |-- |-- |-- |   2026-03-18T11-41-58.4469093Z
+|-- |-- |-- |   heads
+|-- |-- |-- |-- |   cascade
+|-- |-- |-- |-- |-- |   data-plane-task-service-server-js-data-2e7bc2
+|-- |-- |-- |-- |-- |   data-plane-task-service-server-js-data-866abf
+|-- |   objects
+|-- |-- |   00
+|-- |-- |-- |   2d4bf208f9316ace3d722a2ec8c1ab443a34fb
+|-- |-- |   01
+|-- |-- |-- |   949391a28245561692c397dbd0c59fdfbd9bb8
+|-- |-- |-- |   b6ad6271fda701a70117023bcc18f21438ac69
+|-- |-- |   04
+|-- |-- |-- |   1fac36ebbb1f945141ba5817bc071bcd946cf5
+|-- |-- |-- |   442adbdd4b614aec07b1e3549184df2edbbb90
+|-- |-- |   07
+|-- |-- |-- |   40a6dabdf7611cbd98553a69aab8bebf30ecb6
+|-- |-- |-- |   702e6ca6c7f8a00a740d57b27abc4155c4d0a3
+|-- |-- |-- |   f5c153a3ca59b9c09b6055aa53ad756047fb44
+|-- |-- |   08
+|-- |-- |-- |   072c215b47aa99385ea220f4c859fed55ebb67
+|-- |-- |-- |   5bca514d4e9f3387c780fd89cb8dceba8b0dc1
+|-- |-- |-- |   f40a2cfe10dee33f2c7a5cb58477a9d6b0bb29
+|-- |-- |   0a
+|-- |-- |-- |   0e1b7d0487c8fef45ed057e7150cf9881194de
+|-- |-- |   0c
+|-- |-- |-- |   b3556cbc6c45cdcf41d4d0b091ece252f75d33
+|-- |-- |   0d
+|-- |-- |-- |   9ce1e4dd0015b252333a61b6ee74ce31073882
+|-- |-- |   0e
+|-- |-- |-- |   2ba059afa7bc9a668f1b85517ec33486e6b01a
+|-- |-- |-- |   a4f613cf3c39860731be8f80eca9c93715a115
+|-- |-- |   0f
+|-- |-- |-- |   01899644e5fdf60b0bb5970b36403f8dbe8817
+|-- |-- |-- |   1ab175b94157e659433a533d86e1a1e56b0411
+|-- |-- |   10
+|-- |-- |-- |   41d0fa3515af954ddf2c9ad4a9d4b5e3a40919
+|-- |-- |-- |   5b2da30862959c9dba1b089857088f5fff579b
+|-- |-- |   11
+|-- |-- |-- |   2adbf6e6a833d917c188260fdad09ce88872e5
+|-- |-- |-- |   2e92b7336e240dd1f5a06b5c53115f9ca1b232
+|-- |-- |-- |   35a3a4c8e192ca54e96146035fbe59dcfca4a3
+|-- |-- |   12
+|-- |-- |-- |   3903206d75fd7370e02017f8915677e61a2b9a
+|-- |-- |-- |   d22a2d55b80d98bf40c4976d187782a75152e7
+|-- |-- |   13
+|-- |-- |-- |   0c4b3cf9ce457c809d5931590b6cffe789accf
+|-- |-- |-- |   5d5abcf19553f2559b6e5365fd752c3435a09f
+|-- |-- |   14
+|-- |-- |-- |   0ec5f6e9d21ee1eea05afe0aabaf638ce6cdd9
+|-- |-- |-- |   59ceeec97fd58af8ec578d7bd12a248fe6b86f
+|-- |-- |   15
+|-- |-- |-- |   0a4af012dfde73a9c0fe104b4492800c0bdc86
+|-- |-- |-- |   11a42dfceb5f3ca92c2c648c34898d5ce0b32e
+|-- |-- |-- |   f019d0ce8832f91d8ebc6c6167741f598ec3ad
+|-- |-- |   16
+|-- |-- |-- |   09b7e1cba5f737f4a361c3328f6d6f89b37b9f
+|-- |-- |-- |   8adfd6948e2a8db0945bf0105d100b5da39b1c
+|-- |-- |   17
+|-- |-- |-- |   489fcec34bc8a8e810400db8a2dbad3ad713a0
+|-- |-- |-- |   d4d5603a82085e95592211e9d95580d1af29b9
+|-- |-- |   18
+|-- |-- |-- |   3e8b33c7b09e3bb98f4c8562afe6cfced039aa
+|-- |-- |-- |   9f7de5b88e9f2a7bb45f5ae39fbf35acda35dc
+|-- |-- |   19
+|-- |-- |-- |   138462f790c5a1fbafce0d10b88f601f6abe7f
+|-- |-- |-- |   82925778b736de4045bf9efa00ee1af06ac292
+|-- |-- |-- |   c189607986de6a24484a103608704a98fa6076
+|-- |-- |-- |   c33cdf3dedebc9d5df4c99de284986fa379e19
+|-- |-- |-- |   d11df0724cecb796d8918211e175c5db9bd622
+|-- |-- |-- |   da6f1fdd6248431362dd3f43a8725b408567a6
+|-- |-- |-- |   eb29b3864fdf7fcfad71733b1ffb67087f214c
+|-- |-- |   1b
+|-- |-- |-- |   bcc2c0655c367c81f899b059620d5a5c8e9e6d
+|-- |-- |   1c
+|-- |-- |-- |   235c0746f1c260e8f01999ba00543754fc6748
+|-- |-- |-- |   42801ce3f20f7c03284e5cc8fa3cc2354defe1
+|-- |-- |-- |   7afff545d1dc58c9637d1d3b0150c56da8f4ca
+|-- |-- |-- |   c9a5336d11784d2a97f1862f664d21a9c6cd64
+|-- |-- |   1d
+|-- |-- |-- |   13720aa704948710b74c5a0588f5c94208c426
+|-- |-- |   1f
+|-- |-- |-- |   715f06906a7bf3ffb9abb7c2a305945356b4ab
+|-- |-- |-- |   c5e06b2c9a83c8bf582dc4e8ea2469d88975d1
+|-- |-- |   20
+|-- |-- |-- |   7d73a74decba4b921b04bcfc338259e5a23763
+|-- |-- |   23
+|-- |-- |-- |   788010c794a6aa282ecf299a286ce08ee073af
+|-- |-- |-- |   9465621f6101d2f9e9c849dc8688f38e2b5fad
+|-- |-- |   25
+|-- |-- |-- |   4e7b2ab47201642787da4b0c00a3e7b99dbc4e
+|-- |-- |-- |   b13c2522af783a780f8228993010cd288b72c4
+|-- |-- |-- |   bd3e7465bbabcd4663d69acbf6e76dc83c56c0
+|-- |-- |   26
+|-- |-- |-- |   21f6bc6f7cb78bf843925cd104a914215c3e55
+|-- |-- |-- |   549e0bea0b8d39436288617324242e052d55f1
+|-- |-- |-- |   9a57b09efbc99809a77cc9beb6cb25213e2de5
+|-- |-- |-- |   c3d2bfa73c64bcef7303d59d21a6a4956efa18
+|-- |-- |   27
+|-- |-- |-- |   ff5d7d666340c424e7ccb29009458d1b6c39a6
+|-- |-- |   28
+|-- |-- |-- |   879c9b2d3313b306980fa529afa32294a75aad
+|-- |-- |-- |   b1ee89246a0e524c5c3bee149f4ba03fabc11f
+|-- |-- |   29
+|-- |-- |-- |   67681ce2cdfef35ad373b6606ced11d82c248f
+|-- |-- |-- |   bf805952b1d57dbdaaa687162672299d43b99c
+|-- |-- |   2a
+|-- |-- |-- |   184982c5bd6cdb832aadbe552933eb960a3548
+|-- |-- |-- |   3b29d693876993bd846aa338c22c234fe8cf83
+|-- |-- |-- |   cb4790c63b6b78be08914fedd14fffeac92a96
+|-- |-- |   2b
+|-- |-- |-- |   4b81a8f697961f61ba40cfa9a5f717df2295d7
+|-- |-- |-- |   ca931f2efc2cca80ab3a2f33e10ade286000f9
+|-- |-- |   2c
+|-- |-- |-- |   1ed1bd802bf50d5aee5d0f8a1add74acc41da3
+|-- |-- |-- |   39d27cafec773e0feec5a64e2c22a2d403a8ac
+|-- |-- |-- |   3ca335681c85289df899c7d6524d3b5cb4a799
+|-- |-- |-- |   d22d113f38fea512a6ebb8ff81971253c6dfbc
+|-- |-- |   2d
+|-- |-- |-- |   036d8a94192f41fbba75a224ffd541bf2f57b7
+|-- |-- |-- |   40f1559048c7c16c46a52db81e5528631ded26
+|-- |-- |-- |   ba300aea8bf05be540ac60b7bd3ddd24e80d3e
+|-- |-- |   2f
+|-- |-- |-- |   67e9ea9eccefe0566d74f74a9270219a23f72a
+|-- |-- |-- |   f500482f945260f1721c8a50113e3f07a5be26
+|-- |-- |   30
+|-- |-- |-- |   84221258cc4778dbeb94fc56d770d4f587cf64
+|-- |-- |-- |   961baa0d9935de22528b8c738cd349ba405990
+|-- |-- |   31
+|-- |-- |-- |   0d6d9537247db823d0073e57eff51e4a72f487
+|-- |-- |   32
+|-- |-- |-- |   24c8f50b0f0fe54c9c46b956f10ec08565dbe9
+|-- |-- |-- |   79bcb95c27f8acd74e66a2a43d8d3dc780a4b0
+|-- |-- |-- |   9f6400cfd16a1db565489a571614465545c46e
+|-- |-- |   33
+|-- |-- |-- |   bd85dfc9a3bb837ae66788d946f57c250cc69a
+|-- |-- |   34
+|-- |-- |-- |   09c44fbef694c69289f5f318967698c3fd2632
+|-- |-- |-- |   18cac778fe6857fce5b69bc97eaeb80759fa33
+|-- |-- |   36
+|-- |-- |-- |   fd414ce7972e7a9a27fa25a0754ada72cf7ee9
+|-- |-- |   37
+|-- |-- |-- |   595ace5243347beede8b5aa6849a691bf8cec3
+|-- |-- |-- |   6dd5f715a4165451fdef61cc4004d1eac45fc4
+|-- |-- |   38
+|-- |-- |-- |   63ae0819dcbddca6ce95c9739a3acd8ae6ac3c
+|-- |-- |-- |   7d1d79607bc8ee33d5c37334ed0b1534c41c0e
+|-- |-- |-- |   ac86d8ec182bf13eef3aba420adece874b0c09
+|-- |-- |-- |   cb587308c395f80abed607ff66bea14c797d17
+|-- |-- |   39
+|-- |-- |-- |   05a6830fd3caec05c7fae945b94926c2a97846
+|-- |-- |-- |   2f2987b12e182e2aa2ac0daa3c7e0859c9164f
+|-- |-- |-- |   c75854103343beb7ed1a97598aa30c54322ef0
+|-- |-- |   3a
+|-- |-- |-- |   4856a5df088742a59cbfa63eeeee0f9e187530
+|-- |-- |-- |   53d297b1e1b0e5117685d536637545e4e02a4d
+|-- |-- |-- |   8f411e2c051942a812be868784bb2664011982
+|-- |-- |   3b
+|-- |-- |-- |   3a431c8e0f6470ed6e2f869f644b9fc3a9571d
+|-- |-- |   3c
+|-- |-- |-- |   74b77b2e55987cee56e52f51a087c5afe2e595
+|-- |-- |-- |   b0ae393877d16edaae1eaf766a0630f142eec9
+|-- |-- |-- |   ec1af7402c01cf226382bb6d6ff721571aa744
+|-- |-- |   3d
+|-- |-- |-- |   a769ed3bc05240736f06f8324fa142d21b7e1d
+|-- |-- |   3e
+|-- |-- |-- |   757e7d823a686a96d6bde70dfd20c918baf137
+|-- |-- |   42
+|-- |-- |-- |   f14f9b502ef008c57b39e1e96c976ff455e090
+|-- |-- |   43
+|-- |-- |-- |   8c6fa03d63a942073dc6a4ad7ed992eb4152c9
+|-- |-- |   44
+|-- |-- |-- |   0f40707d8c3b936e665f52f036924984a8ff79
+|-- |-- |-- |   2e3c8f3eda56bf645eb3628255bca24340dd74
+|-- |-- |-- |   38e47c1849e97698d1c09f7fdcef085e1aa38c
+|-- |-- |   45
+|-- |-- |-- |   99a071646f16ff7c09d2d261001010e5d1fde3
+|-- |-- |   46
+|-- |-- |-- |   ee1d5d336417600847739c0cd7bd8b2e8946c4
+|-- |-- |   47
+|-- |-- |-- |   6da1f8bf71d1ab51d11dd468e8cb6917a14e87
+|-- |-- |-- |   7ee220502edc8d36e8cb54dc05c9beec2ecc7a
+|-- |-- |   48
+|-- |-- |-- |   d507c366e6f0cfef071cb563185138c7ac4e16
+|-- |-- |   49
+|-- |-- |-- |   770c1022c10de88aa4f00b54bfe5a4b103eb18
+|-- |-- |-- |   9f23e738320516f134141afc73a152c84c25e2
+|-- |-- |-- |   ad0fd142ac1540a3cf6d16d2c4215be4d7ce4a
+|-- |-- |   4a
+|-- |-- |-- |   1f488b6c3b612210f72a8ca1927311b5316d02
+|-- |-- |-- |   e604366cb72ceab2c3628dca24d9aaa233eb84
+|-- |-- |   4b
+|-- |-- |-- |   64e115e8334d717927a131e04ea46702c6934b
+|-- |-- |-- |   f2748bc22a29011d08ad57fd575f755c9afab5
+|-- |-- |   4c
+|-- |-- |-- |   c3b18485cfbd7bb0cce31e5c1028d6fad10595
+|-- |-- |   4d
+|-- |-- |-- |   158c4ee0c766a75e8282e9200f63509c6c7318
+|-- |-- |   4e
+|-- |-- |-- |   23e82d7d43bf1247aabd9c7ccf5ec661d6b53b
+|-- |-- |-- |   865ac2c90a73b5abf86a132cef88bf8a3fba41
+|-- |-- |-- |   b5338f65a41ed63c8c672f9021d868849c4724
+|-- |-- |-- |   bcbb3456e8d3c907c4ab45dae5ee8ab2ce7d1c
+|-- |-- |-- |   f6785c1a660ec11a317940b36e9160bda0bb5f
+|-- |-- |   4f
+|-- |-- |-- |   94ad5785100842018a69e8def92bfda44b08a3
+|-- |-- |-- |   bcbd1571a86c1ac9c847a6b504638a5e2b79c8
+|-- |-- |   51
+|-- |-- |-- |   04293d2a7fdf7138c2be6b392feb9c78a83215
+|-- |-- |-- |   c0265ce7d48a79669dcf6fa4530d3f79451bfd
+|-- |-- |-- |   efef53279c10adf1a57e9758abd27d9d59ac35
+|-- |-- |   52
+|-- |-- |-- |   2474df1f4db419509995d981d6dd2e3324b043
+|-- |-- |   53
+|-- |-- |-- |   8c3d9e5a906988fb8602a561de130a0abe8a56
+|-- |-- |-- |   908064b23738c4a4c813cb0a229e25245e115c
+|-- |-- |   54
+|-- |-- |-- |   1060c68da4f33bcc90fd2feffb703c20380654
+|-- |-- |-- |   698361300499ce5fe0069bbf3ddfd6854ca117
+|-- |-- |   55
+|-- |-- |-- |   0e0a6a4b5e2c4afbf40eff827d52a395aa580a
+|-- |-- |-- |   b475559c28b3d32d02b693ac3beac2072baf27
+|-- |-- |   56
+|-- |-- |-- |   12dd34d54fa95e1f1b930f738478e46610a71c
+|-- |-- |-- |   70b00890f6daf79740787b1fa53905c38edfb3
+|-- |-- |   57
+|-- |-- |-- |   cd86a946f11060d3fe805ca51e27fcc01ca95e
+|-- |-- |   58
+|-- |-- |-- |   43a7263fd9bc9e89dea631cc3e6e5550cc4edd
+|-- |-- |   5a
+|-- |-- |-- |   75ba6d60adb3bc3dd8f4ae851a88a0e4e11c1e
+|-- |-- |-- |   af65cabd05cb3af9d4c8c83791a5a31698b0df
+|-- |-- |-- |   e54838c40b2ba624a836a22d0324b532a85670
+|-- |-- |   5b
+|-- |-- |-- |   e08e4f6a4ba7b24d2f89a5927f613d112f8bc4
+|-- |-- |   5c
+|-- |-- |-- |   6eb099159a583dea449e0d4909b88969ff4eae
+|-- |-- |   5d
+|-- |-- |-- |   d21a20b23e92628fe7e0af6803358b956f6c45
+|-- |-- |   5e
+|-- |-- |-- |   7f1770622bb20d347eb124aeaa52c3ff946639
+|-- |-- |-- |   9fb0967798aaac91ade3d76e9052b2211a3443
+|-- |-- |   60
+|-- |-- |-- |   3afb2f2976f1f7370f4a9c46e872f3465023ef
+|-- |-- |-- |   6eda412fcd0f7f6ea05407f30f54504ad8a173
+|-- |-- |-- |   fa46685b112067989eb3deda6642aa443b3768
+|-- |-- |   61
+|-- |-- |-- |   0ac1dbabeb9131196f6bbef562ba80fba20357
+|-- |-- |-- |   7b97f1ffcf7a1ef029fd89272d81983405ed67
+|-- |-- |   62
+|-- |-- |-- |   5b38612fcf6de780d03b8142b7395e74c058be
+|-- |-- |-- |   e056c9da643cce9b4b360129ef16fe1f91efcc
+|-- |-- |   63
+|-- |-- |-- |   9cb19b2cda47559433b3f057b10cdd8ba91f8c
+|-- |-- |   64
+|-- |-- |-- |   b26a3b72663dc161261d598c61708ccab59549
+|-- |-- |-- |   dcfc4a7b8abae91bc27db123487f6b10e6e0d3
+|-- |-- |   65
+|-- |-- |-- |   498105ed2ba5d8e0317a7e85e0077db4cb23aa
+|-- |-- |   66
+|-- |-- |-- |   6f1c278141c6fa5fd99691ed44c8bee297de55
+|-- |-- |   67
+|-- |-- |-- |   18c7b79405169273fedae9e4fd3efba6f1f182
+|-- |-- |   68
+|-- |-- |-- |   247408652e413950305036b5e189997bea0172
+|-- |-- |-- |   7fec288d049362e6c1679e7380a3d42a33e758
+|-- |-- |-- |   a1e2e88862a9008f321868858a51c83c5fe72d
+|-- |-- |-- |   fa42c9664beb418c58d706936589fe742e411d
+|-- |-- |   6a
+|-- |-- |-- |   eba4af4394c69890718a517ca65df85593721a
+|-- |-- |   6c
+|-- |-- |-- |   ea191468ae8b42d79bb1ec6b886fcdee2db9fe
+|-- |-- |   6d
+|-- |-- |-- |   4c8a378d501c8e00bb67b259bef9dfc421094b
+|-- |-- |-- |   ff584ea4c5011196891105884a6a7d997d94e4
+|-- |-- |   6e
+|-- |-- |-- |   6b0f0701855948d257bd8298dd0aaa87af06e5
+|-- |-- |-- |   e0c77975e38c934f8f158ea932a19e69cf0498
+|-- |-- |   6f
+|-- |-- |-- |   03ba2a99c7544fedfd4862dabbb14b9e7ed484
+|-- |-- |   70
+|-- |-- |-- |   479b5fd753134d65d40cbf0c22e1310145b882
+|-- |-- |-- |   7b935240d99a3fbbb06a68e24e5417488c6928
+|-- |-- |   71
+|-- |-- |-- |   11e588133ccea1c272caa950791f0bec5091e9
+|-- |-- |-- |   9eca0fa8a01ac06729ffdfbb91e8871ec91b94
+|-- |-- |   73
+|-- |-- |-- |   7f8b81ca69f34617ee77cc75938ea0d324273a
+|-- |-- |   74
+|-- |-- |-- |   7a73320820ef9288e4ec9bc0982fa9b08710b6
+|-- |-- |-- |   c0ca35b0667f701f85040af64f5372d8dbecc6
+|-- |-- |   75
+|-- |-- |-- |   8450a5369fb6312ca6e8a4965ba32e58de88c5
+|-- |-- |-- |   fd20331ac285cb4616c00d52529478392dcf84
+|-- |-- |   76
+|-- |-- |-- |   7964572e4ae3f3e73705b6327e776160f9d261
+|-- |-- |-- |   f84282a6c00e5e16f686d4a69c7d010654c383
+|-- |-- |   78
+|-- |-- |-- |   b6a86c21ee01b3c54c328b32c57a52ebcf32de
+|-- |-- |   7a
+|-- |-- |-- |   c39de56d579bf0f120066aacfa39d1bc754095
+|-- |-- |   7b
+|-- |-- |-- |   17b1ce89d89326240ce692b52843040e7238b0
+|-- |-- |-- |   e3ce010b1dae7e22f94d157c7bc75e8e63437d
+|-- |-- |   7c
+|-- |-- |-- |   6411ec9354c4d1545044265210c2f619775357
+|-- |-- |-- |   d62e2292b87fba143fcc17cce78f88a96314af
+|-- |-- |-- |   efbacde769b0205675e8e1c325bbb42be5f083
+|-- |-- |   7d
+|-- |-- |-- |   1b192239f31d090794adc231edbc49c7d9eda1
+|-- |-- |-- |   5676dd9394c92bd5b645b6c143c415370d6d8b
+|-- |-- |-- |   db22bc0f3e820213b92c68ebba2e7f25cf6685
+|-- |-- |   7e
+|-- |-- |-- |   162317985b3e0c7b47ca87df88f5d14616e7b7
+|-- |-- |-- |   c2aae7bb7b001e2b81705f98f32de7dfb0b76e
+|-- |-- |-- |   f6c7e8b95cf166e253101b147951c2f4093d7b
+|-- |-- |   7f
+|-- |-- |-- |   54dae4dc49a8ff33272af0fd64424a1e49b0bb
+|-- |-- |   81
+|-- |-- |-- |   54a3a8baf04c946f175c5aa6e00db0a860e8ba
+|-- |-- |-- |   b18937a3a4ca34802a6b46da3853ca7869e4f3
+|-- |-- |   82
+|-- |-- |-- |   fd6ac2d798a461b680de6b4de69f1518e21755
+|-- |-- |   83
+|-- |-- |-- |   de29b4d920ad481f2c62b1375f7a2a5a2ebe21
+|-- |-- |   84
+|-- |-- |-- |   bdf018d4f7988ad06bbaf21df6dbb9874ac37a
+|-- |-- |-- |   e627366d4773cf88f41b9c12e9ec9557415588
+|-- |-- |   85
+|-- |-- |-- |   4598d5efd5b6e68fd2bfe0d4c79376a1f9805d
+|-- |-- |-- |   53e3386d300fad6ca334871602c14cecaf1d89
+|-- |-- |-- |   feb00e316be5c6ed57569de244b35a6518cea7
+|-- |-- |   86
+|-- |-- |-- |   6c243ae5b2f9cd4b64d0fc8271d87b8cb0c369
+|-- |-- |   87
+|-- |-- |-- |   09e75fe569785d8626ba59bfc648e2e9cf1d0d
+|-- |-- |-- |   0f80872556ca6d151ee24f216199ba43b475d6
+|-- |-- |-- |   0fca9ac90a30ba09ac81c3d7de7117b915f873
+|-- |-- |   8a
+|-- |-- |-- |   8a8a55efd6bc5b9ae64d304d0825105e5e5d65
+|-- |-- |-- |   930ea2d6cb162f34d0bab89be61fb58ba6f609
+|-- |-- |-- |   b2b37579b4ce0cd594ca613c99dabf2156bc40
+|-- |-- |   8b
+|-- |-- |-- |   3e09ac6feb2df1be3f32d8a08b4db198ca31c7
+|-- |-- |-- |   4460eb9e1aa061c0bdccb30ed0558390cf3e1c
+|-- |-- |-- |   ca64fbaf68d5e163a254684d7e54013c53a41d
+|-- |-- |-- |   f55248ebb15b26731067e52729f2829e782835
+|-- |-- |-- |   f899801f93154c3650d2451f36c874085d5f6c
+|-- |-- |   8c
+|-- |-- |-- |   91d658ebe1123dce765ff2be444da5526344a8
+|-- |-- |-- |   ecda83c8df5fab0abb0e8947b8b2863380a870
+|-- |-- |   8d
+|-- |-- |-- |   3c2be862fa1791b422187f419a5f849de785aa
+|-- |-- |-- |   7cf4ec3432a9bf7bd030e0b88cc1031ff938a6
+|-- |-- |-- |   f14ce170e1ba9691d35093b99d24f000a34e10
+|-- |-- |-- |   f391397523e280f1b68201c8922e3a5ed3481e
+|-- |-- |   8e
+|-- |-- |-- |   df267504b1052f06e848ca3344824657baf1d9
+|-- |-- |   8f
+|-- |-- |-- |   2d0c481607e043e715b967aad43b3edfebf8f4
+|-- |-- |-- |   b8c6c584eca6287e86255c17375d03943916f4
+|-- |-- |-- |   e904503aa6ae74317639922d940c4261088409
+|-- |-- |   90
+|-- |-- |-- |   46bb254f9510d3de58d5b5df8fa2e801450150
+|-- |-- |-- |   95b04cc754f2c6cd67d615832ca8e6ea57bddd
+|-- |-- |   91
+|-- |-- |-- |   3a1f2ff917c79a6a25e950d4e30b3f5587920f
+|-- |-- |-- |   ec7f96394e0815d1ab1b628d2b6252481aec71
+|-- |-- |   92
+|-- |-- |-- |   afb26b330b6439ab6f1256beea4b351aff1825
+|-- |-- |   93
+|-- |-- |-- |   9fe3e1d4ff0345bfba03bef7bb9075a61d50a2
+|-- |-- |-- |   cf75798d6ac84f66041ec5bc864d775a8c5f40
+|-- |-- |   94
+|-- |-- |-- |   132a576607f7aed230f82a37ec2db3275ce84a
+|-- |-- |-- |   d669c24aca5e39814ba2ca10d4f072850d7e99
+|-- |-- |   95
+|-- |-- |-- |   1ffd85b2f376e2c7b39b20500e0a58ca82c480
+|-- |-- |   96
+|-- |-- |-- |   1bd3c0b402cd942e557d853169c54a84bdcdd6
+|-- |-- |-- |   8138a5e3cff24417dd81496807274f25645ee6
+|-- |-- |-- |   bf2c27b852deacaea080d482c50ae49823f051
+|-- |-- |-- |   e8a19226851e32a7521097dd1301e00a35aba3
+|-- |-- |   97
+|-- |-- |-- |   413593db98f608eb3feec2b8d458c05bad95e2
+|-- |-- |-- |   a85a51928eee8a2ae33db95b61ac5ee8135392
+|-- |-- |-- |   e1e57ae86b0b3f857ac4984ba2ceaeca0b9b31
+|-- |-- |   98
+|-- |-- |-- |   71a9341ac1468b4382a74bef1031d54e7e957a
+|-- |-- |   9b
+|-- |-- |-- |   261823cdb10b85795726ec3825602fd3fa5c6d
+|-- |-- |-- |   32d18db8efad2dc233dbc1332aa57a55aeeffd
+|-- |-- |-- |   637e00820f22a4af9689cdd4a2b6f70f3d3ff4
+|-- |-- |-- |   66319924eaf6f759ade8df9adfd06b849d6aa9
+|-- |-- |   9c
+|-- |-- |-- |   77631639d5fb90c6f601222c74eb79d75a76da
+|-- |-- |-- |   b192a4146079de1d082b08232ae452f64602cd
+|-- |-- |   9e
+|-- |-- |-- |   02643754e597fbea3e2f48ba5dbe890102a566
+|-- |-- |-- |   4050c25a2b0c0d78283d8629a41d83bb2ccd04
+|-- |-- |   a0
+|-- |-- |-- |   b0b51f76dc54d989965fa88aae8f4daf412bb7
+|-- |-- |   a1
+|-- |-- |-- |   63786b13ae6b2bcbcca2fed487a24f48f75403
+|-- |-- |   a2
+|-- |-- |-- |   2bb573d0fe19037af26d85845699719f7a6499
+|-- |-- |-- |   8da01880452aebd8db58caf1c130a56bed4038
+|-- |-- |   a5
+|-- |-- |-- |   78572be3f9286a71e6eb167cf148848ee33931
+|-- |-- |-- |   9b899b12fa5c7028dc84f8ccc25e17ea19c968
+|-- |-- |   a8
+|-- |-- |-- |   21d05c34aa2c9808c8cc4df1e2e7dc0e1b10fc
+|-- |-- |   a9
+|-- |-- |-- |   5b3a38e75d12c226de024562236e5559f01c6c
+|-- |-- |-- |   958276b3595dcd755858129e86721154feab85
+|-- |-- |-- |   faacd0ac91a628fc2e5ce239bc354bb0827f84
+|-- |-- |   aa
+|-- |-- |-- |   352e342de37548ca5b490c9c95a687cba6a6b6
+|-- |-- |   ab
+|-- |-- |-- |   27d4a7e1c964a52c0b3fb3e15cceffffd54d76
+|-- |-- |-- |   5d2b90ae9ed92f9a9d276abd3ea39efbb5efa0
+|-- |-- |-- |   aab2aa420649bf147d4e5f08b4257746b99cf3
+|-- |-- |   ac
+|-- |-- |-- |   0ce3f2677996a331a643df1d5b635023516e99
+|-- |-- |-- |   4556d66f34a60c8908ad73891db2b496f55d46
+|-- |-- |-- |   b5a9ff02b544bcdb4647ac6a1141010dc8314d
+|-- |-- |-- |   e1dcf665883cdfb739482a7f21bd8d9d1687c9
+|-- |-- |   ad
+|-- |-- |-- |   10ea36eab01f0bd44fcd46fe6f7596d1dd158a
+|-- |-- |   ae
+|-- |-- |-- |   199ba4436c68fc634b722bcfce978135210412
+|-- |-- |-- |   dcb8b183653236768830f6ed5aafcc9dbf911e
+|-- |-- |-- |   e1c11d3b76ea9cd1261b7f096b443ee711b208
+|-- |-- |   af
+|-- |-- |-- |   8d91a969dc18ab138bccfa5dcf7c6f87971d8c
+|-- |-- |   b0
+|-- |-- |-- |   95aaf7686feabadbd508c731a8c8f1081e4bd7
+|-- |-- |   b2
+|-- |-- |-- |   1a1c15c35f337c5057fb0e8de522c97234b3b9
+|-- |-- |-- |   7f323430367e5b3a39a53da648794535ba3106
+|-- |-- |   b3
+|-- |-- |-- |   1c6dbe4f96f0efaa81111c12e78439e3b2ea25
+|-- |-- |-- |   852586d9f70b7b44b51cb46a959ba4f43cde55
+|-- |-- |-- |   e4d68f25752b28e953512cbe70883719902d40
+|-- |-- |   b4
+|-- |-- |-- |   68a1b5ff8b48440365fa8024724163bcc2319d
+|-- |-- |   b5
+|-- |-- |-- |   4d1c2f0c2179b0a22be45b2e95352d730f3dbc
+|-- |-- |-- |   5c98119fb312cf96c5c9099e8cd32a772ea0b8
+|-- |-- |-- |   c92dcd6b5163d7df5e019fd93990b2dff04b89
+|-- |-- |-- |   c9b14a0a0ea77c335083134e3a63e5f2a7873f
+|-- |-- |   b7
+|-- |-- |-- |   461aae3dbc385b2244e7faf58722fa8c751540
+|-- |-- |-- |   5760d7a6fcfd8b377475b66175f5e42a0dac52
+|-- |-- |-- |   742279c9b05915be221d81fb9fba709082862d
+|-- |-- |-- |   c69b62b959f2c7877dc8c931ce3320e07fca4c
+|-- |-- |   b8
+|-- |-- |-- |   3b13d30fde214ce3a26b77eacdc00881a0b64d
+|-- |-- |-- |   dc591b3cc7fdefa5cf0f1cab9906ee87d6ea94
+|-- |-- |   b9
+|-- |-- |-- |   27bd4723951cd293d06d83916a2669f872fcd3
+|-- |-- |-- |   64d817fb2f185f13dffa4b4a608b33bbc4c29d
+|-- |-- |-- |   c29f6ebc127c6249569357eb7369143fab4605
+|-- |-- |-- |   f8b6855cb6b07fa4c7b7066a90057c0e8988bd
+|-- |-- |   ba
+|-- |-- |-- |   22b185a416723d23cfb01ca39f7fe0002c3fba
+|-- |-- |-- |   7836d1d305a29eca6cdba28eec43473ed7d87d
+|-- |-- |   bb
+|-- |-- |-- |   44ff26e43ce884b63ab394d4aa5b5f8a1d210a
+|-- |-- |-- |   bdad370d4928818f49adf904ca006969d7b49b
+|-- |-- |-- |   c48c046605764c37531f43c65a2747d5ec8ed6
+|-- |-- |-- |   f3cb4c7cb57877cdc029847dfba4874ff6078f
+|-- |-- |   bd
+|-- |-- |-- |   57f131067ec22895643684081817c7063fca75
+|-- |-- |-- |   76afe2c0f0a70a2784422c4765e236fe440ba8
+|-- |-- |-- |   c4bb809ccdfe4cb69f7362e7d8fcabe4ca517a
+|-- |-- |-- |   e847b37afed9052d2d1cd383036abf13d19b84
+|-- |-- |   be
+|-- |-- |-- |   0bc31dd3e3e428e9b2db705402db8f45287a32
+|-- |-- |   bf
+|-- |-- |-- |   12fc1617f767ee4bc9e814d27dafe84eb1b3ba
+|-- |-- |-- |   37817e1e64eba789a7ef30b3da61a76f82b004
+|-- |-- |   c0
+|-- |-- |-- |   8b2e4668160a542535d49ef44eefed284a1c07
+|-- |-- |   c1
+|-- |-- |-- |   436221f237feb7cd6044c027e987b8caf12b59
+|-- |-- |   c2
+|-- |-- |-- |   1c86de06f0a217b70fc308a3e7fa34f3c02f44
+|-- |-- |   c5
+|-- |-- |-- |   a9e942b30ae9dedf3b0a1f12d9df59a8cbb264
+|-- |-- |   c7
+|-- |-- |-- |   23783207b83ecab82375a285115a62e8baab49
+|-- |-- |-- |   69d835b944ee26005bf150250b5916072229c4
+|-- |-- |-- |   8e7d8392391c883b95a43a984cd74a16c3c1b7
+|-- |-- |   c8
+|-- |-- |-- |   88c73dfa6395cc8ae80f4942875db3f7c49148
+|-- |-- |   c9
+|-- |-- |-- |   18bac61ec411ce25fa7e19bb9599c1e5c4c185
+|-- |-- |-- |   86079addb40b656ade9a5bc2a61f2e58676334
+|-- |-- |-- |   938eac1d33bf7adbc1ca4bc4060c76fcfb66d8
+|-- |-- |   ca
+|-- |-- |-- |   11f469bd6fc237752d270030ca1debf53b7764
+|-- |-- |-- |   8527e0ddebfc43ad3bfab4cfd6437e7169f789
+|-- |-- |-- |   8aa5e6a390d0bff6a83026a40dcfbe340ce7ff
+|-- |-- |   cb
+|-- |-- |-- |   7c8f54334dc6ebcd2d4d5c5527957303906723
+|-- |-- |   cc
+|-- |-- |-- |   0bd17c0024eda9a0b7685e472d4afa9904d93c
+|-- |-- |-- |   44869455d9570de38ccdf681d797c5c5ce7309
+|-- |-- |-- |   4ded586effe51b22e9666f6f60f4432abe0324
+|-- |-- |-- |   f8f9b810018c1eadbdac3b0c64a15054dd0b10
+|-- |-- |   ce
+|-- |-- |-- |   42c6f126e12250b0f192ef975c0ebf25703df3
+|-- |-- |   cf
+|-- |-- |-- |   257ce58320a22040adaa984a4b581ff17f89bf
+|-- |-- |   d0
+|-- |-- |-- |   86d7ce88777871c7f4b61c139df12a2f9fd5d5
+|-- |-- |   d1
+|-- |-- |-- |   fff0a319cc2fa8ef714f1de1c3ae0f687b10db
+|-- |-- |   d3
+|-- |-- |-- |   df9feac6b48d6013f5ca9f410dee4092abb1af
+|-- |-- |   d4
+|-- |-- |-- |   25f55056ebda999166f72a65b2ae58cd43c26c
+|-- |-- |-- |   86e721950b261fe6752bd88014b7631bea9eed
+|-- |-- |-- |   a57371b46ffd53baead08e835710856134e019
+|-- |-- |-- |   bda89ee29066f112fec0892a7a7bd83a2ba101
+|-- |-- |   d5
+|-- |-- |-- |   540a5f316f0c839bedd8238cb97f11db89bbd0
+|-- |-- |   d6
+|-- |-- |-- |   2782857f7110e2c6600bb120785034b0ff7517
+|-- |-- |   d7
+|-- |-- |-- |   32c0ce061bde0a3520b9db512af3a3f3274958
+|-- |-- |-- |   33b044c6b7186525ae08173fccb1ca87dc1946
+|-- |-- |-- |   75d35411c3b805e79ad4642580abdf2190ee20
+|-- |-- |   d8
+|-- |-- |-- |   be6cf2ccce4a35325fd7cfca744370793a70af
+|-- |-- |-- |   f29ff1f5f5397bdca4eaa62660764516a3fa24
+|-- |-- |   d9
+|-- |-- |-- |   a7290025b38add7e8cd1d4cd8b4654e46debf7
+|-- |-- |-- |   b0c6f742787e3d69ae96840f1ff6cf3332f6a7
+|-- |-- |   da
+|-- |-- |-- |   2be8da2bbc8879978507e4efde77d04ee18992
+|-- |-- |-- |   8013567727b982c1c1e6e6c4b9e25b1ac45390
+|-- |-- |-- |   cf9f010539c8f7ff505486b994ff713a1b5edd
+|-- |-- |   dc
+|-- |-- |-- |   56a9b3fea4e28fae42305df92d722879ad3e5e
+|-- |-- |-- |   5ee96ffacf8a594dec18488c61c0f0cdfc6329
+|-- |-- |   de
+|-- |-- |-- |   d30475b7c2b7428ba40effbb4601c0dd65d96e
+|-- |-- |-- |   fb72c0e3cdef101c9014f52719dc81035b413d
+|-- |-- |   e0
+|-- |-- |-- |   a8b5aec7297e816be2d77ee363b48ef8bfba20
+|-- |-- |-- |   e1ec8d65f265cb3c367a8ec4bcc61a700244b5
+|-- |-- |   e1
+|-- |-- |-- |   11ad1b325064f1876caff0b00b53391c7cf00c
+|-- |-- |-- |   c2d15379a9678f81363237cf6f42e7d6e75b89
+|-- |-- |   e2
+|-- |-- |-- |   10432775ab326348fcf8704e6ed5c100016ed7
+|-- |-- |   e3
+|-- |-- |-- |   b47da74cf722d7b5028f7dee09ca69fba864f7
+|-- |-- |-- |   ea736a1a7dbae092ae7277ea0a0f7134ffd695
+|-- |-- |   e4
+|-- |-- |-- |   2cdf499d9e9e89f2e966a2d4b6dda0a7bf4ee6
+|-- |-- |-- |   3ebd07b7686a59fd33cb39fbc493e2700f0712
+|-- |-- |   e5
+|-- |-- |-- |   67aeb3019a670c37b2bfed781c368a97ea13e6
+|-- |-- |   e6
+|-- |-- |-- |   723f6fb5e9a88c6e8bc575a51ef3942758d9ad
+|-- |-- |-- |   77e61caee067164d4ec01ada93bdeee02d144c
+|-- |-- |-- |   9de29bb2d1d6434b8b29ae775ad8c2e48c5391
+|-- |-- |-- |   b5108d6c14c25b06e5bb72bb073560beafe90c
+|-- |-- |   e8
+|-- |-- |-- |   cd7dd6087999cab59c610103f763cbc28f7d35
+|-- |-- |   e9
+|-- |-- |-- |   377f7cc8f002fb5b2af62f327efab7726bf560
+|-- |-- |-- |   d3c08fda195a3fbae844b428fe62df128935ef
+|-- |-- |   ea
+|-- |-- |-- |   33ba329a0855d934ad7100c2269c343d96d754
+|-- |-- |   eb
+|-- |-- |-- |   f607c8a2bb8634649ddf657914bcbdaec08b72
+|-- |-- |   ec
+|-- |-- |-- |   1af7a14b589181d2cb2b8659bedb06e1b72ff4
+|-- |-- |-- |   3af55599ba99ebe4c32c950e62e66b630cf7e9
+|-- |-- |-- |   dddda00fefb9da9cf87558d216afd9374d470b
+|-- |-- |   ed
+|-- |-- |-- |   90c758e04c4070914a5c9930cbd3127d06cc85
+|-- |-- |-- |   b364ea29b92ccbe9c4106488ff7302653fe213
+|-- |-- |-- |   d4896fcc08efab25440e5eae8e4633b89f23d7
+|-- |-- |   ee
+|-- |-- |-- |   c32910fa7fa52c5a1bd80239138edf95eb9547
+|-- |-- |   ef
+|-- |-- |-- |   fbffad0db80225fd2b12557ed028bb0b720381
+|-- |-- |   f0
+|-- |-- |-- |   14112f13c6fe6a99cd2ad13648f390722f369b
+|-- |-- |   f1
+|-- |-- |-- |   9156b3fea0c4c1990775918b0980810d889716
+|-- |-- |   f2
+|-- |-- |-- |   9866d3899202c3a1d655ff294ff57d568534f8
+|-- |-- |-- |   e33d46a9c6e312a146d85b353405f70c886fb8
+|-- |-- |-- |   ef1f179652458882911df18ca492e0c81fefff
+|-- |-- |-- |   f53a55fd66dc3988758be4db208ee41d33e423
+|-- |-- |   f3
+|-- |-- |-- |   2bb06803517ca2fb8ce5ca48b153d13cb7db69
+|-- |-- |-- |   3ee1e3ae7efe754c3791adc651facb11f8d58a
+|-- |-- |-- |   bd2443cde2b9bf3cb2d7ef12aced7563831a5c
+|-- |-- |   f4
+|-- |-- |-- |   71bbe939c6672631606c275e5e13eeacbb4aa7
+|-- |-- |-- |   f622cfd5f2a13c34ca5e091953efb8111484f1
+|-- |-- |   f5
+|-- |-- |-- |   632b89399d7c15a52d848593343b04986d2a52
+|-- |-- |   f7
+|-- |-- |-- |   9553dcb2e40d836af6fb4bdb4ca87cdb88dbfc
+|-- |-- |-- |   9e5c2302ab70c795aa5adcb6ecd1415d002b34
+|-- |-- |-- |   cc239df4d9282bae08e0434878be5ffed0a9cb
+|-- |-- |   f8
+|-- |-- |-- |   6c21ef2e281de171c558f5160fa131a43cb45a
+|-- |-- |-- |   6e2ac49cc053418d71beec3e713e1566bc26dc
+|-- |-- |-- |   c506aff6907ea59402c0a09a9128014a5ee014
+|-- |-- |-- |   e01bd794e4214a6ec0940b7d5ddf18987e5806
+|-- |-- |-- |   fab53fbccac3cedebbe0da7c03601c024e3e0c
+|-- |-- |   f9
+|-- |-- |-- |   e321b0ec1ef6a8e9a2361bc825a250dce2bf5b
+|-- |-- |-- |   f9ace3d4b8012ca9a2e0eeb2d63c4b14932ea0
+|-- |-- |   fa
+|-- |-- |-- |   86d09e087bed6bc2785fccc68b8029d2376a1b
+|-- |-- |   fb
+|-- |-- |-- |   143625b87d3a0fcb8c02e36d12e05441e0efa4
+|-- |-- |   fc
+|-- |-- |-- |   0576e3af1e34477902a21d8d37e434a9c83cdb
+|-- |-- |-- |   933acbf6957c24ddc6035cf57ef18d59dbbd0f
+|-- |-- |   fd
+|-- |-- |-- |   296224169c88aa4c71d0d3d533885aa5920c9d
+|-- |-- |-- |   3bd9d3a03a3ea8ab3582c42e1bbaa4505f485d
+|-- |-- |-- |   3dc54b58db607598b0d147ea6b703bfb19c6eb
+|-- |-- |-- |   593306cb599da91003a299bca7c5822a250b91
+|-- |-- |-- |   9f2f6d2b90d21ed2881bbdc4700800e444e0d7
+|-- |-- |-- |   d90e6e4d8316a1b5c5f6948e9083edb6c8d62e
+|-- |-- |   ff
+|-- |-- |-- |   245df47e8ba0a27755af125399232e7ca3aa95
+|-- |-- |-- |   745c39c84bbef752edeb981319f65243e761ab
+|-- |-- |   info
+|-- |-- |   pack
+|-- |   refs
+|-- |-- |   cascades
+|-- |-- |-- |   2026-03-18T11-41-58.4469093Z
+|-- |-- |   heads
+|-- |-- |-- |   cascade
+|-- |-- |-- |-- |   data-plane-task-service-server-js-data-2e7bc2
+|-- |-- |-- |-- |   data-plane-task-service-server-js-data-866abf
+|-- |-- |   tags
+|   .github
+|-- |   workflows
+|-- |-- |   build-images.yml
+|-- |-- |   cost-analysis.yml
+|-- |-- |   deploy.yml
+|-- |-- |   destroy-infrastructure.yml
+|-- |-- |   lint.yml
+|-- |-- |   security-scan.yml
+|-- |-- |   test.yml
+|   .gitignore
+|   .npmrc
+|   .nvmrc
+|   .prettierrc
+|   analytics-processor
+|-- |   aggregator.js
+|-- |   athenaQueryBuilder.js
+|-- |   firehoseConsumer.js
+|-- |   processor.js
+|-- |   tests
+|-- |-- |   processor.test.js
+|   appspec.yml
+|   audit-logs
+|-- |   logger.js
+|-- |   models
+|-- |-- |   audit.js
+|-- |   queryHandler.js
+|-- |   scripts
+|-- |-- |   athena_setup.sql
+|-- |   streamer.js
+|-- |   tests
+|-- |-- |   logger.test.js
+|   buildspec-deploy.yml
+|   buildspec.yml
+|   CHANGELOG.md
+|   CODE_OF_CONDUCT.md
+|   config
+|-- |   auth.js
+|-- |   aws.js
+|-- |   database.js
+|-- |   logging.js
+|   CONTRIBUTING.md
+|   control-plane
+|-- |   billing-service
+|-- |-- |   backgroundJobs.js
+|-- |-- |   billing.js
+|-- |-- |   config.js
+|-- |-- |   invoiceGenerator.js
+|-- |-- |   models
+|-- |-- |-- |   payment.js
+|-- |-- |   package-lock.json
+|-- |-- |   package.json
+|-- |-- |   server.js
+|-- |-- |   tenantJobWorker.js
+|-- |-- |   tests
+|-- |-- |-- |   billing.test.js
+|-- |-- |   usageCalculator.js
+|-- |-- |   webhookDispatcher.js
+|-- |   feature-service
+|-- |-- |   handler.js
+|-- |-- |   models
+|-- |-- |-- |   feature.js
+|-- |-- |   package-lock.json
+|-- |-- |   package.json
+|-- |-- |   service.js
+|-- |-- |   tests
+|-- |-- |-- |   handler.test.js
+|-- |   plugin-service
+|-- |-- |   config.js
+|-- |-- |   package-lock.json
+|-- |-- |   package.json
+|-- |-- |   pluginExecutor.js
+|-- |-- |   plugins
+|-- |-- |-- |   emailDigest.js
+|-- |-- |-- |   github.js
+|-- |-- |-- |   slack.js
+|-- |-- |   registry.js
+|-- |-- |   sandboxRunner.js
+|-- |-- |   tests
+|-- |-- |-- |   executor.test.js
+|-- |   provisioning-service
+|-- |-- |   handler.js
+|-- |-- |   models
+|-- |-- |-- |   provisioning.js
+|-- |-- |   package-lock.json
+|-- |-- |   package.json
+|-- |-- |   provisioningOrchestrator.js
+|-- |-- |   tests
+|-- |-- |-- |   handler.test.js
+|-- |-- |-- |   test_orchestrator.js
+|-- |   tenant-service
+|-- |-- |   handler.js
+|-- |-- |   models
+|-- |-- |-- |   tenant.js
+|-- |-- |   package-lock.json
+|-- |-- |   package.json
+|-- |-- |   preTokenHandler.js
+|-- |-- |   preTokenHandler.zip
+|-- |-- |   server.js
+|-- |-- |   service.js
+|-- |-- |   tenantRepository.js
+|-- |-- |   tests
+|-- |-- |-- |   service.test.js
+|-- |   user-service
+|-- |-- |   handler.js
+|-- |-- |   models
+|-- |-- |-- |   user.js
+|-- |-- |   package-lock.json
+|-- |-- |   package.json
+|-- |-- |   service.js
+|-- |-- |   tests
+|-- |-- |-- |   service.test.js
+|   coverage
+|-- |   clover.xml
+|-- |   coverage-final.json
+|-- |   lcov-report
+|-- |-- |   analytics-processor
+|-- |-- |-- |   aggregator.js.html
+|-- |-- |-- |   index.html
+|-- |-- |-- |   processor.js.html
+|-- |-- |   audit-logs
+|-- |-- |-- |   index.html
+|-- |-- |-- |   logger.js.html
+|-- |-- |-- |   models
+|-- |-- |-- |-- |   audit.js.html
+|-- |-- |-- |-- |   index.html
+|-- |-- |   base.css
+|-- |-- |   block-navigation.js
+|-- |-- |   favicon.png
+|-- |-- |   index.html
+|-- |-- |   prettify.css
+|-- |-- |   prettify.js
+|-- |-- |   sort-arrow-sprite.png
+|-- |-- |   sorter.js
+|-- |-- |   webhooks
+|-- |-- |-- |   dispatcher.js.html
+|-- |-- |-- |   index.html
+|-- |-- |-- |   models
+|-- |-- |-- |-- |   index.html
+|-- |-- |-- |-- |   webhook.js.html
+|-- |   lcov.info
+|   data-plane
+|-- |   analytics-service
+|-- |-- |   handler.js
+|-- |-- |   models
+|-- |-- |-- |   usage.js
+|-- |-- |   package-lock.json
+|-- |-- |   package.json
+|-- |-- |   server.js
+|-- |-- |   service.js
+|-- |-- |   tests
+|-- |-- |-- |   handler.test.js
+|-- |   file-service
+|-- |-- |   handler.js
+|-- |-- |   models
+|-- |-- |-- |   file.js
+|-- |-- |   package-lock.json
+|-- |-- |   package.json
+|-- |-- |   server.js
+|-- |-- |   service.js
+|-- |-- |   tests
+|-- |-- |-- |   handler.test.js
+|-- |-- |   verify_service.js
+|-- |   task-service
+|-- |-- |   handler.js
+|-- |-- |   models
+|-- |-- |-- |   task.js
+|-- |-- |   package-lock.json
+|-- |-- |   package.json
+|-- |-- |   repository.js
+|-- |-- |   server.js
+|-- |-- |   service.js
+|-- |-- |   tests
+|-- |-- |-- |   service.test.js
+|-- |   user-service
+|-- |-- |   handler.js
+|-- |-- |   models
+|-- |-- |-- |   user.js
+|-- |-- |   package-lock.json
+|-- |-- |   package.json
+|-- |-- |   repository.js
+|-- |-- |   server.js
+|-- |-- |   service.js
+|-- |-- |   tests
+|-- |-- |-- |   service.test.js
+|   docker
+|-- |   analytics-service
+|-- |-- |   Dockerfile
+|-- |   billing-service
+|-- |-- |   Dockerfile
+|-- |   file-service
+|-- |-- |   Dockerfile
+|-- |   task-service
+|-- |-- |   Dockerfile
+|-- |   tenant-service
+|-- |-- |   Dockerfile
+|-- |   user-service
+|-- |-- |   Dockerfile
+|   docker-compose.local.yml
+|   docker-compose.override.yml
+|   docker-compose.prod.yml
+|   docker-compose.yml
+|   Dockerfile
+|   docs
+|-- |   API.md
+|-- |   ARCHITECTURE.md
+|-- |   COST_OPTIMIZATION.md
+|-- |   DATABASE.md
+|-- |   DEPLOYMENT.md
+|-- |   IMPLEMENTATION_CHECKLIST.md
+|-- |   MIGRATION.md
+|-- |   MONITORING.md
+|-- |   PHASES.md
+|-- |   PLUGIN_DEVELOPMENT.md
+|-- |   SCALING.md
+|-- |   SECURITY.md
+|-- |   SETUP.md
+|-- |   TENANT-ISOLATION.md
+|-- |   TESTING.md
+|-- |   TROUBLESHOOTING.md
+|-- |   WEBHOOK_GUIDE.md
+|   file_structure.txt
+|   infrastructure
+|-- |   backend
+|-- |-- |   .terraform
+|-- |-- |-- |   providers
+|-- |-- |-- |-- |   registry.terraform.io
+|-- |-- |-- |-- |-- |   hashicorp
+|-- |-- |-- |-- |-- |-- |   aws
+|-- |-- |-- |-- |-- |-- |-- |   6.36.0
+|-- |-- |-- |-- |-- |-- |-- |-- |   windows_386
+|-- |-- |-- |-- |-- |-- |-- |-- |-- |   LICENSE.txt
+|-- |-- |-- |-- |-- |-- |-- |-- |-- |   terraform-provider-aws_v6.36.0_x5.exe
+|-- |-- |   .terraform.lock.hcl
+|-- |-- |   main.tf
+|-- |-- |   outputs.tf
+|-- |-- |   terraform.tfstate
+|-- |-- |   terraform.tfvars
+|-- |-- |   variables.tf
+|-- |   environments
+|-- |-- |   dev
+|-- |-- |-- |   .terraform
+|-- |-- |-- |-- |   modules
+|-- |-- |-- |-- |-- |   modules.json
+|-- |-- |-- |-- |   providers
+|-- |-- |-- |-- |-- |   registry.terraform.io
+|-- |-- |-- |-- |-- |-- |   hashicorp
+|-- |-- |-- |-- |-- |-- |-- |   archive
+|-- |-- |-- |-- |-- |-- |-- |-- |   2.7.1
+|-- |-- |-- |-- |-- |-- |-- |-- |-- |   windows_386
+|-- |-- |-- |-- |-- |-- |-- |-- |-- |-- |   LICENSE.txt
+|-- |-- |-- |-- |-- |-- |-- |-- |-- |-- |   terraform-provider-archive_v2.7.1_x5.exe
+|-- |-- |-- |-- |-- |-- |-- |   aws
+|-- |-- |-- |-- |-- |-- |-- |-- |   5.100.0
+|-- |-- |-- |-- |-- |-- |-- |-- |-- |   windows_386
+|-- |-- |-- |-- |-- |-- |-- |-- |-- |-- |   LICENSE.txt
+|-- |-- |-- |-- |-- |-- |-- |-- |-- |-- |   terraform-provider-aws_v5.100.0_x5.exe
+|-- |-- |-- |-- |   terraform.tfstate
+|-- |-- |-- |   .terraform.lock.hcl
+|-- |-- |-- |   analytics-service.zip
+|-- |-- |-- |   billing-service.zip
+|-- |-- |-- |   control_plane.tf
+|-- |-- |-- |   data_plane.tf
+|-- |-- |-- |   dummy.zip
+|-- |-- |-- |   feature-service.zip
+|-- |-- |-- |   file-service.zip
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   plugin-service.zip
+|-- |-- |-- |   provisioning-service.zip
+|-- |-- |-- |   task-service.zip
+|-- |-- |-- |   tenant-service.zip
+|-- |-- |-- |   terraform.tfvars
+|-- |-- |-- |   tf_val.txt
+|-- |-- |-- |   user-service.zip
+|-- |-- |-- |   variables.tf
+|-- |   modules
+|-- |-- |   alb
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   analytics_pipeline
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   apigateway
+|-- |-- |-- |   authorizer.tf
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   routes.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   background_jobs
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   billing_schedule
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   cloudfront
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   codebuild
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   codedeploy
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   codepipeline
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   cognito
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   triggers.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   dynamodb
+|-- |-- |-- |   feature_flags_table.tf
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   plugin_registry_table.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   ecr
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   ecs
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   encryption
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   eventbus
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   rules.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   github_oidc
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   iam
+|-- |-- |-- |   least_privilege_policies.tf
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   kinesis
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   lambda
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   monitoring
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   pipeline_iam
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   rate_limiting
+|-- |-- |-- |   api_gateway_plans.tf
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   s3
+|-- |-- |-- |   lifecycle.tf
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   s3_data_lake
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   secrets
+|-- |-- |-- |   index.js
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   rotation.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   stepfunctions
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   vpc
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   variables.tf
+|-- |-- |   waf
+|-- |-- |-- |   main.tf
+|-- |-- |-- |   outputs.tf
+|-- |-- |-- |   variables.tf
+|   jest.config.js
+|   LICENSE
+|   Makefile
+|   migration-tools
+|-- |   export-data.js
+|-- |   migrate-tenant.js
+|-- |   restore-data.js
+|   monitoring
+|-- |   alarms.json
+|-- |   cloudwatch-dashboards.json
+|-- |   syntheticCanary.js
+|-- |   tenantMetricsDashboard.json
+|-- |   xray-config.json
+|   package-lock.json
+|   package.json
+|   plugins
+|-- |   examples
+|-- |-- |   email-digest.js
+|-- |-- |   slack-integration.js
+|-- |   templates
+|-- |-- |   basic-plugin.js
+|   README.md
+|   scripts
+|-- |   backup-dynamodb.sh
+|-- |   bootstrap_backend.sh
+|-- |   deploy.sh
+|-- |   health-check.sh
+|-- |   init-aws-resources.js
+|-- |   init-db.js
+|-- |   localstack-init.sh
+|-- |   package_lambdas.sh
+|-- |   restore-dynamodb.sh
+|-- |   rollback.sh
+|-- |   test-services.js
+|-- |   verify-resources.js
+|-- |   wait-for-localstack.js
+|   SECURITY.md
+|   setup.sh
+|   shared
+|-- |   config
+|-- |-- |   env.js
+|-- |   constants
+|-- |-- |   app.js
+|-- |   middleware
+|-- |-- |   authMiddleware.js
+|-- |-- |   corsMiddleware.js
+|-- |-- |   errorHandler.js
+|-- |-- |   metricsMiddleware.js
+|-- |-- |   tenantMiddleware.js
+|-- |-- |   validationMiddleware.js
+|-- |   models
+|-- |-- |   schema.js
+|-- |   package-lock.json
+|-- |   package.json
+|-- |   types
+|-- |-- |   index.js
+|-- |   utils
+|-- |-- |   analytics.js
+|-- |-- |   auditLogger.js
+|-- |-- |   cognitoAuth.js
+|-- |-- |   dynamodb.js
+|-- |-- |   encryption.js
+|-- |-- |   errorCodes.js
+|-- |-- |   eventPublisher.js
+|-- |-- |   featureFlag.js
+|-- |-- |   jwtValidator.js
+|-- |-- |   logger.js
+|-- |-- |   rateLimiter.js
+|-- |-- |   response.js
+|-- |-- |   s3Isolation.js
+|-- |-- |   tenantContext.js
+|-- |-- |   tenantIsolation.js
+|-- |-- |   tenantIsolation.test.js
+|-- |-- |   tenantRepository.js
+|-- |-- |   tests
+|-- |-- |-- |   shared.test.js
+|-- |-- |   usageMeter.js
+|-- |-- |   validators.js
+|   tests
+|-- |   e2e
+|-- |-- |   user-workflow.test.js
+|-- |   integration
+|-- |-- |   auth-flow.test.js
+|-- |-- |   file-upload.test.js
+|-- |-- |   tenant-isolation.test.js
+|   tsconfig.json
+|   webhooks
+|-- |   dispatcher.js
+|-- |   models
+|-- |-- |   webhook.js
+|-- |   package.json
+|-- |   registry.js
+|-- |   retryHandler.js
+|-- |   signatureVerifier.js
+|-- |   tests
+|-- |-- |   dispatcher.test.js
+|   workflows
+|-- |   deployment
+|-- |-- |   billing-cycle.json
+|-- |-- |   onboard-user.json
+|-- |-- |   provision-tenant.json
+|-- |-- |   scale-resources.json
+|-- |-- |   terminate-tenant.json

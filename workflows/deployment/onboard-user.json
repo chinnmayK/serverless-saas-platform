@@ -1,0 +1,84 @@
+{
+  "Comment": "FlowDesk tenant onboarding workflow",
+  "StartAt": "ProvisionTenant",
+  "States": {
+    "ProvisionTenant": {
+      "Type": "Task",
+      "Resource": "${create_tenant_lambda_arn}",
+      "ResultPath": "$.provisioningResult",
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.ServiceException", "Lambda.TooManyRequestsException"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "OnboardingFailed",
+          "ResultPath": "$.error"
+        }
+      ],
+      "Next": "EnableFeatures"
+    },
+    "EnableFeatures": {
+      "Type": "Task",
+      "Comment": "FIXED: was incorrectly set to provisioning_lambda_arn — now uses feature service",
+      "Resource": "${enable_features_lambda_arn}",
+      "ResultPath": "$.featuresResult",
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.ServiceException"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 2,
+          "BackoffRate": 1.5
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "OnboardingFailed",
+          "ResultPath": "$.error"
+        }
+      ],
+      "Next": "SetupBilling"
+    },
+    "SetupBilling": {
+      "Type": "Task",
+      "Resource": "${setup_subscription_lambda_arn}",
+      "Parameters": {
+        "action": "record",
+        "tenantId.$": "$.tenantId",
+        "apiCalls": 0,
+        "storageBytes": 0
+      },
+      "ResultPath": "$.billingResult",
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.ServiceException"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 2,
+          "BackoffRate": 1.5
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "OnboardingFailed",
+          "ResultPath": "$.error"
+        }
+      ],
+      "Next": "OnboardingComplete"
+    },
+    "OnboardingComplete": {
+      "Type": "Succeed"
+    },
+    "OnboardingFailed": {
+      "Type": "Fail",
+      "Error": "OnboardingError",
+      "Cause": "Tenant onboarding workflow failed — check CloudWatch logs"
+    }
+  }
+}

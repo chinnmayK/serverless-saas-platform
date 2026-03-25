@@ -1,0 +1,96 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - echo "Logging in to Amazon ECR..."
+      - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $ECR_REGISTRY
+      - COMMIT_HASH=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c 1-7)
+      - IMAGE_TAG=${COMMIT_HASH:=latest}
+      - echo "Building images with tag $IMAGE_TAG"
+
+  build:
+    commands:
+      - echo "Running tests..."
+      - |
+        for SERVICE in data-plane/task-service data-plane/file-service data-plane/user-service data-plane/analytics-service; do
+          if [ -f "$SERVICE/package.json" ]; then
+            cd $SERVICE
+            npm ci
+            npm test --if-present
+            cd -
+          fi
+        done
+
+      - echo "Building Docker images..."
+      - |
+        for SERVICE in task-service file-service user-service analytics-service; do
+          REPO_URI="$ECR_REGISTRY/flowdesk/$SERVICE"
+          echo "Building $SERVICE..."
+          docker build \
+            -f docker/$SERVICE/Dockerfile \
+            -t $REPO_URI:$IMAGE_TAG \
+            -t $REPO_URI:latest \
+            .
+          echo "Pushing $SERVICE..."
+          docker push $REPO_URI:$IMAGE_TAG
+          docker push $REPO_URI:latest
+          echo "IMAGE_TAG_${SERVICE//-/_}=$IMAGE_TAG" >> image_tags.env
+        done
+
+  post_build:
+    commands:
+      - echo "Generating task definitions and appspec files for CodeDeploy..."
+      - |
+        for SERVICE in task-service file-service user-service analytics-service; do
+          REPO_URI="$ECR_REGISTRY/flowdesk/$SERVICE"
+          TASK_DEF_ARN=$(aws ecs describe-task-definition \
+            --task-definition "flowdesk-$SERVICE-$ENVIRONMENT" \
+            --query "taskDefinition.taskDefinitionArn" \
+            --output text)
+
+          # Generate taskdef-{service}.json with new image
+          aws ecs describe-task-definition \
+            --task-definition "flowdesk-$SERVICE-$ENVIRONMENT" \
+            --query "taskDefinition" | \
+            python3 -c "
+import sys, json
+td = json.load(sys.stdin)
+# Remove fields that can't be in RegisterTaskDefinition request
+for field in ['taskDefinitionArn','revision','status','requiresAttributes','compatibilities','registeredAt','registeredBy']:
+    td.pop(field, None)
+# Update image to new tag
+for cd in td.get('containerDefinitions', []):
+    if cd['name'] == '$SERVICE':
+        cd['image'] = '$REPO_URI:$IMAGE_TAG'
+print(json.dumps(td, indent=2))
+" > taskdef-$SERVICE.json
+
+          # Generate appspec-{service}.yml for CodeDeploy
+          cat > appspec-$SERVICE.yml << EOF
+version: 0.0
+Resources:
+  - TargetService:
+      Type: AWS::ECS::Service
+      Properties:
+        TaskDefinition: <TASK_DEFINITION>
+        LoadBalancerInfo:
+          ContainerName: "$SERVICE"
+          ContainerPort: 3000
+        PlatformVersion: "LATEST"
+EOF
+          echo "Generated files for $SERVICE"
+        done
+      - echo "Build complete."
+
+artifacts:
+  files:
+    - taskdef-*.json
+    - appspec-*.yml
+    - image_tags.env
+  discard-paths: yes
+
+cache:
+  paths:
+    - '/root/.npm/**/*'
+    - '/root/.cache/pip/**/*'
